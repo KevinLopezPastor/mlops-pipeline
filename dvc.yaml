@@ -8,7 +8,6 @@ stages:
       - data/raw
       - flows/training_flow.py
       - src/taxi
-      - schemas
     params:
       - validate
       - ingest

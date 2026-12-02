@@ -6,9 +6,8 @@ import pandas as pd
 import pandera.pandas as pa
 from prefect import task
 
-from schemas.trips import trips_schema
-
 from .params import load_params
+from .schemas.trips import trips_schema
 
 logger = logging.getLogger(__name__)
 

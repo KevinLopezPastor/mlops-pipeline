@@ -18,7 +18,7 @@ The interactive version of the diagram is [docs/architecture.html](docs/architec
 | Step | Task | What happens |
 | --- | --- | --- |
 | 1 | `ingest` | Reads the Parquet files (6 columns, one file at a time to keep peak memory near 1.5 GB) and adds the target `duration_min`. |
-| 2 | `validate` | The Pandera gate ([schemas/trips.py](schemas/trips.py)): duration in 0 to 1,500 min, zones 1 to 265. |
+| 2 | `validate` | The Pandera gate ([src/taxi/schemas/trips.py](src/taxi/schemas/trips.py)): duration in 0 to 1,500 min, zones 1 to 265. |
 | 3 | `features` | 7 inputs known at request time. Post-trip columns (distance, fares, tips) are excluded as leakage. |
 | 4 | `train` | Time split at `train.cutoff_date` (2024-03-01), LightGBM, seeded. |
 | 5 | `evaluate` | MAE (primary), RMSE capped at 120 min, raw RMSE. |
@@ -111,7 +111,7 @@ Changing them needs `make pipeline ARGS=--force`.
 ```
 flows/training_flow.py     Prefect flow wiring the six tasks and the MLflow run
 src/taxi/                  ingest, validate, features, train, evaluate, register, lineage, params
-schemas/trips.py           Pandera schema
+src/taxi/schemas/trips.py  Pandera schema
 params.yaml  dvc.yaml      parameters, and the single DVC stage
 docker-compose.yml         MLflow + Postgres (artifacts proxied to S3)
 infra/                     Terraform: the S3 bucket (prefixes mlflow/ and dvc/) and the GitHub OIDC role

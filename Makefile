@@ -50,7 +50,7 @@ demo: prefect-up
 	@uv run python scripts/show_lineage.py
 
 # The flow without DVC, for CI: RAW_DIR and MLFLOW_TRACKING_URI come from the environment.
-# -m, not a script path: it puts the repo root on sys.path, which `schemas` (imported by validate) needs.
+# -m, not a script path: it puts the repo root on sys.path, so `flows` is importable.
 smoke: prefect-up
 	uv run python -m flows.training_flow
 

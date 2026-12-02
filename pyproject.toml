@@ -11,7 +11,8 @@ dependencies = [
     "dvc[s3]>=3.67.1",
     "lightgbm>=4.7.0",
     "mlflow==3.17.2",
-    "pandas>=3.0.6",
+    # Week 1 locks pandas 3; the range admits pandas 2 because week 2 (Feast 0.67) needs pandas<3.
+    "pandas>=2.2.0",
     "pandera>=0.34.1",
     "prefect>=3.9.0",
     "pyyaml>=6.0.3",
@@ -23,8 +24,6 @@ dependencies = [
 module-name = "taxi"
 
 [tool.pytest.ini_options]
-# `schemas` is a top-level package, not installed: the repo root must be on sys.path (same reason as `python -m`).
-pythonpath = ["."]
 testpaths = ["tests"]
 
 [build-system]

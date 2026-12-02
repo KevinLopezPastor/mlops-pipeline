@@ -2519,7 +2519,7 @@ requires-dist = [
     { name = "dvc", extras = ["s3"], specifier = ">=3.67.1" },
     { name = "lightgbm", specifier = ">=4.7.0" },
     { name = "mlflow", specifier = "==3.17.2" },
-    { name = "pandas", specifier = ">=3.0.6" },
+    { name = "pandas", specifier = ">=2.2.0" },
     { name = "pandera", specifier = ">=0.34.1" },
     { name = "prefect", specifier = ">=3.9.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
